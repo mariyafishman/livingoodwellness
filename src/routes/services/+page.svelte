@@ -10,7 +10,7 @@
 
 <SEO
   title="Services and rates"
-  description="Massage therapy from $90, six-session packages, an $80 monthly membership, Bemer circulation sessions, and the LifeWave patches Mariya recommends. By appointment in Mariya Fishman's home studio in Hudson, MA."
+  description="Massage therapy from {massage.sessions[0].price}, six-session packages, an {membership.price} monthly membership, Bemer circulation sessions, and the LifeWave patches Mariya recommends. By appointment in Mariya Fishman's home studio in Hudson, MA."
 />
 
 <PageIntro
