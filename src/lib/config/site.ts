@@ -32,7 +32,7 @@ export const site = {
     zip: '01749',
     note: 'Private home with a dedicated studio. By appointment only.',
   },
-  bookingUrl: 'https://www.massagebook.com/business/25802828/select-product/services',
+  bookingUrl: 'https://www.massagebook.com/therapists/livingood-wellness-center/services?src=external',
 } as const;
 
 /** The doctor whose work inspired Mariya's recovery and the studio's name. */
