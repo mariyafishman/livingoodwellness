@@ -61,8 +61,8 @@ export const openingHours = [
 
 export const massage = {
   sessions: [
-    { duration: '60 min', price: '$90' },
-    { duration: '90 min', price: '$120' },
+    { duration: '60 min', price: '$100' },
+    { duration: '90 min', price: '$130' },
     { duration: '120 min', price: '$160' },
   ],
   modalities: [

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { site, openingHours } from '#lib/config/site.ts';
+  import { site, openingHours, massage, bemer } from '#lib/config/site.ts';
 
   /** schema.org LocalBusiness for the studio. Rendered once from the layout. */
   const data = {
@@ -13,7 +13,7 @@
     telephone: site.phone.e164,
     email: site.email,
     image: `${site.url}/og.png`,
-    priceRange: '$90 - $250',
+    priceRange: `${massage.sessions[0].price} - ${bemer.price}`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.street,
