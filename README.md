@@ -11,7 +11,7 @@ Website for Livingood Wellness Center.
 - **[@sveltejs/enhanced-img](https://svelte.dev/docs/kit/images)** - build-time image optimization (responsive `srcset`, AVIF/WebP)
 - **[Fontsource](https://fontsource.org)** - self-hosted variable fonts (Fraunces, Public Sans)
 - **[mode-watcher](https://github.com/svecosystem/mode-watcher)** - light/dark theme
-- **[Cloudflare Workers](https://developers.cloudflare.com/workers/)** - hosting, configured in `cloudflare.config.ts` and deployed with the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`)
+- **[Cloudflare Workers](https://developers.cloudflare.com/workers/)** - hosting, configured in `cloudflare.config.ts`. GitHub Actions uses the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`) to deploy `main` and create a preview for each pull request.
 
 ## Getting Started
 

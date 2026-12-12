@@ -1,0 +1,41 @@
+name: Deploy preview
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.number }}
+
+jobs:
+  deploy:
+    # Pull requests from forks have no access to the Cloudflare secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment:
+      name: pr-${{ github.event.number }}
+      url: ${{ steps.preview.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      # Keeps enhanced-img from re-encoding every photo. Restored after `npm ci`, which wipes node_modules.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/imagetools
+          key: imagetools-${{ hashFiles('src/lib/assets/**') }}
+          restore-keys: imagetools-
+      - name: Deploy preview
+        id: preview
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          url=$(npx cf previews deploy --preview-name pr-${{ github.event.number }} | jq -er '.preview_urls[0]')
+          echo "url=$url" >> "$GITHUB_OUTPUT"
