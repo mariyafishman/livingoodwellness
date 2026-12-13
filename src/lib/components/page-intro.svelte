@@ -24,22 +24,24 @@
     <div class="sprig left">{@render flowers()}</div>
     <div class="sprig right">{@render flowers()}</div>
     {#if home}
-      <Portrait small />
-      <div class="wing purple">
-        <enhanced:img
-          src="#lib/assets/plum-cutout.png?w=144;288;432"
-          sizes="(min-width: 58rem) 124px, min(17vw, 84px)"
-          alt=""
-          fetchpriority="low"
-        />
-      </div>
-      <div class="wing orange">
-        <enhanced:img
-          src="#lib/assets/coral-cutout.png?w=144;288;432"
-          sizes="(min-width: 58rem) 136px, min(19vw, 92px)"
-          alt=""
-          fetchpriority="low"
-        />
+      <div class="portrait-row">
+        <Portrait small />
+        <div class="wing purple">
+          <enhanced:img
+            src="#lib/assets/plum-cutout.png?w=144;288;432"
+            sizes="(min-width: 58rem) 124px, min(17vw, 84px)"
+            alt=""
+            fetchpriority="low"
+          />
+        </div>
+        <div class="wing orange">
+          <enhanced:img
+            src="#lib/assets/coral-cutout.png?w=144;288;432"
+            sizes="(min-width: 58rem) 136px, min(19vw, 92px)"
+            alt=""
+            fetchpriority="low"
+          />
+        </div>
       </div>
     {/if}
     <div class="copy">
@@ -69,7 +71,14 @@
   .composition {
     position: relative;
     padding-block: clamp(2rem, 3.6vw, 3.25rem) 1rem;
-    --inset-wing: 12%;
+  }
+  .portrait-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    --inset-wing: 16%;
   }
   .copy {
     width: 70%;
@@ -85,11 +94,11 @@
     color: var(--primary);
   }
   .home h1 {
-    font-size: clamp(2.95rem, 6.8vw, 5.45rem);
+    font-size: clamp(2.95rem, 6.8vw, 5rem);
   }
-  @media (width < 24rem) {
+  @media (width < 30rem) {
     .home h1 {
-      font-size: 2.5rem;
+      font-size: clamp(1.875rem, 10vw, 2.95rem);
     }
   }
   .sprig,
@@ -116,7 +125,6 @@
   }
   .wing {
     width: 11.5%;
-    top: 12%;
   }
   .purple {
     left: var(--inset-wing);
@@ -130,7 +138,9 @@
   @media (width < 58rem) {
     .composition {
       padding-bottom: 0;
-      --inset-wing: min(10%, 3.5rem);
+    }
+    .portrait-row {
+      --inset-wing: clamp(7%, 25% - 4.5rem, 16%);
     }
     .copy,
     .home .copy {
@@ -140,8 +150,8 @@
       display: none;
     }
     .home .sprig {
-      width: clamp(5rem, 16vw, 6.5rem);
-      top: min(17vw + 1.5rem, 6.75rem);
+      width: clamp(5rem, 14vw, 6.5rem);
+      top: min(17vw + 2rem, 6.5rem);
       bottom: auto;
     }
     .left {
@@ -152,7 +162,7 @@
     }
     .wing {
       width: min(17vw, 5.25rem);
-      top: 1.5rem;
+      top: -0.5rem;
     }
   }
 </style>
