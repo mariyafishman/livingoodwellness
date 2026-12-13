@@ -7,8 +7,8 @@
   import { cn } from '#lib/utils.ts';
 
   const navLinks = [
-    { title: 'Services', href: '/services' },
-    { title: 'About', href: '/about' },
+    { title: 'Services & rates', href: '/services' },
+    { title: 'About Mariya', href: '/about' },
     { title: 'Contact', href: '/contact' },
   ];
 
@@ -16,98 +16,126 @@
 
   const isCurrent = (href: string) =>
     page.url.pathname === href || page.url.pathname.startsWith(`${href}/`);
-
-  const focusRing =
-    'rounded-xs outline-none focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-4 focus-visible:ring-offset-background';
 </script>
 
-<!-- Sits straight on the paper: no band, just the badge, the name and the links. -->
-<header class="wrap flex min-h-20 items-center justify-between gap-6 py-3 md:min-h-24 md:py-4">
-  <a href="/" class={cn('flex items-center gap-3', focusRing)} aria-label="{site.name}, home">
-    <Logo class="size-9 md:size-11" />
-    <span
-      class="text-[0.9375rem] leading-none font-semibold tracking-[-0.01em] whitespace-nowrap lg:text-lg"
-      >{site.name}</span
-    >
+<header class="wrap flex items-center justify-between gap-2 border-b py-4 sm:py-5">
+  <a href="/" class="flex items-center gap-2.5 sm:gap-3" aria-label="{site.name}, home">
+    <Logo class="size-11 shrink-0 sm:size-14" />
+    <span class="wordmark">
+      Livingood
+      <span class="block font-sans text-[0.66rem] font-semibold tracking-[0.065em] sm:text-xs">
+        Wellness Center
+      </span>
+    </span>
   </a>
 
-  <nav aria-label="Main" class="hidden items-center gap-6 text-base font-medium md:flex lg:gap-8">
+  <nav
+    aria-label="Main"
+    class="hidden items-center gap-7 text-[0.9375rem] font-semibold md:flex lg:gap-10"
+  >
     {#each navLinks as { title, href } (href)}
       <a
         {href}
         aria-current={isCurrent(href) ? 'page' : undefined}
-        class={cn(
-          'decoration-[1.5px] underline-offset-[6px] hover:underline aria-[current=page]:underline',
-          focusRing,
-        )}
+        class="py-3 decoration-primary decoration-2 underline-offset-8 hover:text-primary-hover aria-[current=page]:underline"
       >
         {title}
       </a>
     {/each}
-    <Button href="/book" size="sm">Book a session</Button>
+    <Button href="/book" size="sm" aria-current={isCurrent('/book') ? 'page' : undefined}>
+      Book a session
+    </Button>
   </nav>
 
-  <div class="flex items-center gap-2 md:hidden">
-    <Button href="/book" size="sm" class="max-sm:hidden">Book</Button>
-
+  <div class="-mr-2 flex items-center gap-1 md:hidden">
+    <Button href="/book" size="sm" aria-label="Book a session">Book</Button>
     <Popover.Root bind:open={mobileMenuOpen}>
       <Popover.Trigger
-        class={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), '-mr-2.5')}
+        class={buttonVariants({ variant: 'ghost', size: 'icon' })}
         aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
       >
         <span class="relative block size-5" aria-hidden="true">
-          <span
-            class={[
-              'absolute left-0 block h-0.5 w-5 rounded-full bg-current transition-all duration-150',
-              mobileMenuOpen ? 'top-[9px] -rotate-45' : 'top-1',
-            ]}
-          ></span>
-          <span
-            class={[
-              'absolute left-0 block h-0.5 w-5 rounded-full bg-current transition-all duration-150',
-              mobileMenuOpen ? 'top-[9px] rotate-45' : 'top-3.5',
-            ]}
-          ></span>
+          {#each ['top', 'bottom'] as line (line)}
+            <span
+              class={cn(
+                'absolute left-0 block h-0.5 w-5 rounded-full bg-current transition-transform',
+                line === 'top' ? 'top-1.5' : 'top-3',
+                mobileMenuOpen &&
+                  (line === 'top'
+                    ? 'translate-y-[3px] rotate-45'
+                    : '-translate-y-[3px] -rotate-45'),
+              )}
+            ></span>
+          {/each}
         </span>
       </Popover.Trigger>
       <Popover.Content
-        class="h-(--bits-popover-content-available-height) w-(--bits-popover-content-available-width) overflow-y-auto rounded-none border-t bg-popover p-0 text-popover-foreground shadow-none ring-0"
-        align="start"
+        class="max-h-(--bits-popover-content-available-height) w-screen overflow-y-auto rounded-none border-y p-0 shadow-none ring-0"
+        align="end"
         side="bottom"
-        sideOffset={0}
-        preventScroll
+        sideOffset={16}
+        aria-label="Site menu"
       >
-        <nav aria-label="Main" class="wrap flex min-h-full flex-col gap-10 py-8">
-          <ul class="flex flex-col gap-5">
-            {#each navLinks as { title, href } (href)}
-              <li>
-                <a
-                  {href}
-                  aria-current={isCurrent(href) ? 'page' : undefined}
-                  class={cn(
-                    'font-display text-[2.5rem] leading-none font-medium tracking-[-0.025em] active:opacity-60 aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8',
-                    focusRing,
-                  )}
-                  onclick={() => (mobileMenuOpen = false)}
-                >
-                  {title}
-                </a>
-              </li>
-            {/each}
-          </ul>
-          <div class="mt-auto flex flex-col gap-3">
-            <Button href="/book" size="lg" onclick={() => (mobileMenuOpen = false)}
-              >Book a session</Button
+        <nav aria-label="Mobile" class="wrap flex flex-col py-4">
+          {#each [{ title: 'Home', href: '/' }, ...navLinks] as { title, href } (href)}
+            <a
+              {href}
+              aria-current={isCurrent(href) ? 'page' : undefined}
+              class="display-3 border-b py-4 aria-[current=page]:text-primary"
+              onclick={() => (mobileMenuOpen = false)}
             >
-            <Button
-              href="/contact"
-              variant="outline"
-              size="lg"
-              onclick={() => (mobileMenuOpen = false)}>Contact</Button
-            >
+              {title}
+            </a>
+          {/each}
+          <div class="flex flex-wrap gap-3 py-4">
+            <Button href={site.phone.tel} variant="outline" size="sm">Call Mariya</Button>
+            <Button href={site.phone.sms} variant="outline" size="sm">Send a text</Button>
           </div>
         </nav>
       </Popover.Content>
     </Popover.Root>
   </div>
 </header>
+
+<style>
+  .wordmark {
+    font-family: var(--display-face);
+    color: var(--primary);
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .wordmark span {
+    margin-top: 0.2rem;
+  }
+  @media (width >= 60rem) {
+    header {
+      display: grid;
+      grid-template-columns: 1fr 8rem auto 8rem 1fr;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      padding-block: 1.125rem;
+    }
+    header > a {
+      grid-area: 1 / 3;
+      text-align: center;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    nav {
+      display: contents;
+    }
+    .wordmark {
+      font-size: 2rem;
+    }
+    nav a {
+      justify-self: center;
+    }
+    nav a:first-child {
+      justify-self: end;
+    }
+    nav :global([data-slot='button']) {
+      justify-self: start;
+    }
+  }
+</style>

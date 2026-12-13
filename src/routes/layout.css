@@ -1,137 +1,67 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
-@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/cormorant-garamond';
 @import '@fontsource-variable/fraunces/opsz-italic.css';
 @import '@fontsource-variable/public-sans';
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Brand tokens. Warm paper: cream page, peach and lilac colour blocks, plum
- * text, magenta buttons and links, a gold ring round the portrait, and one
- * plum card at the foot of every page. See the Design section of AGENTS.md.
- */
 :root {
-  /* Brand palette (light), lifted from the studio's business card, in oklch */
-  --cream: oklch(0.97 0.013 71.3);
-  --peach: oklch(0.922 0.03 59.3);
-  --blush: oklch(0.954 0.014 350.1);
-  --lilac: oklch(0.847 0.047 324.8);
-  --plum: oklch(0.302 0.058 320.3);
-  --plum-soft: oklch(0.439 0.047 319.5);
-  --magenta: oklch(0.484 0.185 357.6);
-  --magenta-deep: oklch(0.394 0.149 357.1);
+  --paper: oklch(0.98784 0.00754 61.46);
+  --print: oklch(0.31231 0.06172 346.81);
+  --action: oklch(0.46452 0.1528 0.46);
+  --wash: oklch(0.94315 0.02077 17.53);
+  --tint: oklch(0.89616 0.02903 308.1);
   --gold: oklch(0.753 0.141 83.8);
 
-  /* Semantic tokens */
-  --background: var(--cream);
-  --foreground: var(--plum);
-  --card: var(--cream);
-  --card-foreground: var(--plum);
-  --popover: var(--cream);
-  --popover-foreground: var(--plum);
-  --primary: var(--magenta);
-  --primary-foreground: oklch(1 0 0);
-  --primary-hover: var(--magenta-deep);
-  --secondary: var(--peach);
-  --secondary-foreground: var(--plum);
-  --accent: var(--lilac);
-  --accent-foreground: var(--plum);
-  --muted: var(--blush);
-  --muted-foreground: var(--plum-soft);
-  --ink: var(--plum);
-  --ink-foreground: var(--peach);
+  --background: var(--paper);
+  --foreground: var(--print);
+  --card: var(--paper);
+  --card-foreground: var(--print);
+  --popover: var(--paper);
+  --popover-foreground: var(--print);
+  --primary: var(--action);
+  --primary-hover: oklch(0.41124 0.12042 358.04);
+  --primary-foreground: var(--paper);
+  --secondary: var(--wash);
+  --secondary-foreground: var(--print);
+  --accent: var(--tint);
+  --accent-foreground: var(--print);
+  --muted: var(--wash);
+  --muted-foreground: oklch(0.44741 0.0498 348.48);
+  --ink: var(--print);
+  --ink-foreground: var(--paper);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: color-mix(in oklab, var(--plum) 25%, transparent);
-  --input: color-mix(in oklab, var(--plum) 25%, transparent);
-  --ring: var(--magenta);
-  --chart-1: var(--magenta);
-  --chart-2: var(--peach);
-  --chart-3: var(--lilac);
-  --chart-4: var(--gold);
-  --chart-5: var(--plum-soft);
+  --border: color-mix(in oklch, var(--print) 24%, transparent);
+  --input: var(--border);
+  --ring: var(--action);
 
-  /* Rhythm */
-  --radius: 1.25rem; /* quote blocks, small cards */
-  --radius-block: 1.75rem; /* colour blocks */
-
-  --sidebar: var(--cream);
-  --sidebar-foreground: var(--plum);
-  --sidebar-primary: var(--magenta);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: var(--lilac);
-  --sidebar-accent-foreground: var(--plum);
-  --sidebar-border: color-mix(in oklab, var(--plum) 25%, transparent);
-  --sidebar-ring: var(--magenta);
+  --display-face: 'Cormorant Garamond Variable', Georgia, serif;
+  --display-weight: 580;
+  --button-radius: 999px;
+  --measure: 67rem;
+  --space: clamp(3.5rem, 7vw, 6.5rem);
+  --inset: clamp(1.375rem, 3.4vw, 3rem);
+  --radius: 1.25rem;
+  --radius-block: 2.5rem;
 }
 
 .dark {
-  /* Brand palette (dark): the plum becomes the page and the peach carries the light */
-  --cream: oklch(0.922 0.03 59.3);
-  --peach: oklch(0.354 0.063 319.9);
-  --blush: oklch(0.314 0.054 318.6);
-  --lilac: oklch(0.398 0.073 306.3);
-  --plum: oklch(0.244 0.051 317.3);
-  --plum-soft: oklch(0.805 0.033 332.2);
-  --magenta: oklch(0.769 0.111 349);
-  --magenta-deep: oklch(0.833 0.082 348.9);
-  --gold: oklch(0.753 0.141 83.8);
-
-  --background: var(--plum);
-  --foreground: var(--cream);
-  --card: oklch(0.28 0.051 320.7);
-  --card-foreground: var(--cream);
-  --popover: var(--plum);
-  --popover-foreground: var(--cream);
-  --primary: var(--magenta);
-  --primary-foreground: var(--plum);
-  --primary-hover: var(--magenta-deep);
-  --secondary: var(--peach);
-  --secondary-foreground: var(--cream);
-  --accent: var(--lilac);
-  --accent-foreground: oklch(0.931 0.024 325.8);
-  --muted: var(--blush);
-  --muted-foreground: var(--plum-soft);
-  --ink: var(--cream);
-  --ink-foreground: var(--plum);
+  --paper: oklch(0.25362 0.03286 345.28);
+  --print: oklch(0.96778 0.01661 40.8);
+  --action: oklch(0.83137 0.10163 359.94);
+  --wash: oklch(0.33257 0.04179 352.6);
+  --tint: oklch(0.36954 0.0606 325.54);
+  --primary-hover: oklch(0.87911 0.07055 3.03);
+  --muted-foreground: oklch(0.82495 0.01785 23.13);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: color-mix(in oklab, var(--cream) 30%, transparent);
-  --input: color-mix(in oklab, var(--cream) 30%, transparent);
-  --ring: var(--magenta);
-  --chart-1: var(--magenta);
-  --chart-2: var(--peach);
-  --chart-3: var(--lilac);
-  --chart-4: var(--gold);
-  --chart-5: var(--plum-soft);
-
-  --sidebar: oklch(0.28 0.051 320.7);
-  --sidebar-foreground: var(--cream);
-  --sidebar-primary: var(--magenta);
-  --sidebar-primary-foreground: var(--plum);
-  --sidebar-accent: var(--lilac);
-  --sidebar-accent-foreground: oklch(0.931 0.024 325.8);
-  --sidebar-border: color-mix(in oklab, var(--cream) 30%, transparent);
-  --sidebar-ring: var(--magenta);
 }
 
 @theme inline {
   --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-display: var(--display-face);
 
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -163,99 +93,160 @@
   --radius-3xl: calc(var(--radius-block) * 1.5);
 }
 
-/* Page gutter: 20px on phones, 40px from md, 64px from lg; content tops out at 1200px. */
 @utility wrap {
   margin-inline: auto;
-  width: 100%;
-  max-width: 83rem;
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
-  }
-  @media (width >= 64rem) {
-    padding-inline: 4rem;
-  }
+  width: min(var(--measure), 100% - clamp(2.5rem, 10vw, 8rem));
 }
 
-/* Section rhythm: 64px on phones, 112px on desktop. */
 @utility section-gap {
-  margin-top: 4rem;
-  @media (width >= 48rem) {
-    margin-top: 7rem;
-  }
+  margin-top: var(--space);
 }
 
-/* Colour blocks: 24px corners on phones, 28px from md. */
 @utility rounded-block {
-  border-radius: 1.5rem;
-  @media (width >= 48rem) {
-    border-radius: var(--radius-block);
-  }
+  border-radius: var(--radius-block);
 }
 
-/* Block padding: 24px on phones, 48px from md, 56px from lg. */
 @utility block-pad {
-  padding: 1.5rem;
-  @media (width >= 48rem) {
-    padding: 3rem;
-  }
-  @media (width >= 64rem) {
-    padding: 3.5rem;
-  }
+  padding: var(--inset);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
     @apply font-sans antialiased;
+    scroll-padding-top: 1.5rem;
+    scrollbar-color: var(--muted-foreground) var(--background);
   }
   body {
-    @apply bg-background text-[1.0625rem] leading-[1.55] text-foreground;
+    @apply bg-background text-foreground;
+    font-size: clamp(1rem, 0.9rem + 0.25vw, 1.0625rem);
+    line-height: 1.6;
+  }
+  :where(h1, h2, h3, p, address, a, li, dt, dd) {
+    overflow-wrap: anywhere;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
   }
   ::selection {
-    @apply bg-accent text-accent-foreground;
+    @apply bg-primary text-primary-foreground;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
   }
 }
 
 @layer components {
-  /* Display type: Fraunces at display optical size, medium weight, tight tracking, no eyebrows. */
+  .display-1,
+  .display-2,
+  .display-3,
+  .price,
+  .price-sm {
+    @apply font-display text-balance;
+    font-weight: var(--display-weight);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+  }
   .display-1 {
-    @apply font-display text-[3.25rem] leading-none font-medium tracking-[-0.025em] text-balance md:text-[4.75rem] lg:text-[6rem];
+    font-size: clamp(2.75rem, 6.25vw, 5.5rem);
+    line-height: 1.01;
   }
   .display-2 {
-    @apply font-display text-[2.25rem] leading-none font-medium tracking-[-0.025em] text-balance md:text-[3.5rem];
+    font-size: clamp(2.125rem, 4vw, 3.375rem);
   }
   .display-3 {
-    @apply font-display text-2xl leading-[1.05] font-medium tracking-[-0.02em] text-balance md:text-[1.875rem];
+    font-size: clamp(1.55rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.022em;
   }
-  /* The one italic: a spoken line, set large (the mission in the hero, Mariya's quote). */
-  .statement {
-    @apply font-display text-[1.75rem] leading-[1.1] font-normal tracking-[-0.01em] text-balance italic md:text-[2.5rem];
+  .statement,
+  .statement-sm {
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: clamp(1.8rem, 3vw, 2.75rem);
+    @apply text-balance italic;
+    line-height: 1.22;
+    letter-spacing: -0.018em;
   }
   .statement-sm {
-    @apply font-display text-2xl leading-[1.2] font-normal tracking-[-0.01em] text-balance italic md:text-[1.75rem];
+    font-size: clamp(1.45rem, 2.15vw, 1.875rem);
   }
-  /* A rate or a large number. */
   .price {
-    @apply font-display text-[3.5rem] leading-none font-medium tracking-[-0.025em] md:text-[5.5rem];
+    font-size: clamp(2.5rem, 4.25vw, 3.75rem);
   }
   .price-sm {
-    @apply font-display text-[2.5rem] leading-none font-medium tracking-[-0.025em] md:text-[3rem];
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
   }
-  /* Row title inside hairline lists (services, how it works). */
   .row-title {
-    @apply text-lg leading-tight font-semibold md:text-xl;
+    @apply text-lg leading-snug font-semibold tracking-tight;
   }
   .lead {
-    @apply text-lg leading-normal md:text-[1.3125rem];
+    font-size: clamp(1.125rem, 1.55vw, 1.3125rem);
+    @apply leading-relaxed text-muted-foreground;
   }
   .lead-sm {
-    @apply text-[1.0625rem] leading-normal md:text-lg;
+    @apply text-muted-foreground md:text-lg;
   }
-  /* Text link: semibold with a 2px magenta rule under it. */
   .text-link {
-    @apply rounded-xs border-b-2 border-primary pb-px font-semibold outline-none hover:border-current focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-4 focus-visible:ring-offset-background;
+    @apply font-semibold underline decoration-primary decoration-[1.5px] underline-offset-[0.3em] transition-colors hover:text-primary-hover;
+  }
+  .actions {
+    @apply flex flex-wrap items-center justify-center gap-x-6 gap-y-3;
+  }
+  .actions .text-link {
+    @apply inline-flex min-h-11 items-center;
+  }
+  .spread {
+    display: grid;
+    margin-inline: auto;
+    max-width: 48rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3.8vw, 3.5rem);
+  }
+  .chapter {
+    @apply flex flex-col items-center text-center gap-4;
+  }
+  .chapter p {
+    max-width: 36rem;
+  }
+  .panel {
+    @apply rounded-block block-pad bg-secondary text-secondary-foreground;
+  }
+  .panel-alt {
+    @apply rounded-block block-pad bg-accent/60;
+  }
+
+  blockquote {
+    text-align: center;
+    text-wrap: balance;
+  }
+  article > .spread:first-child {
+    align-items: start;
+    justify-items: center;
+  }
+  .booking-options + p {
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+  @media (width >= 53rem) {
+    .booking-options {
+      max-width: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }
