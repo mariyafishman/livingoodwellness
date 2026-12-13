@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { site, openingHours, massage, bemer } from '#lib/config/site.ts';
 
   /** schema.org LocalBusiness for the studio. Rendered once from the layout. */
-  const data = {
+  const business = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': `${site.url}/#business`,
@@ -38,10 +39,24 @@
     },
   };
 
-  // `<` is escaped so the JSON can never close the script tag early.
-  const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: `${site.url}/`,
+    publisher: { '@id': business['@id'] },
+  };
+
+  function jsonLd(data: object) {
+    // Escape `<` so the JSON can never close the script tag early.
+    const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+    return `<script type="application/ld+json">${json}<\/script>`;
+  }
 </script>
 
 <svelte:head>
-  {@html `<script type="application/ld+json">${json}<\/script>`}
+  {@html jsonLd(business)}
+  {#if page.url.pathname === '/'}
+    {@html jsonLd(website)}
+  {/if}
 </svelte:head>
