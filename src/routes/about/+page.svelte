@@ -6,14 +6,14 @@
 </script>
 
 <SEO
-  title="About Mariya"
-  description="Mariya Fishman has practiced massage therapy for over 30 years. Mechanical engineer turned bodyworker, originally from Minsk, Belarus, trained at the Muscular Therapy Institute in Cambridge, working from her home studio in Hudson, MA. Sessions in English or Russian."
+  title="Mariya Fishman, Licensed Massage Therapist"
+  description="Meet Mariya Fishman, a licensed massage therapist in Hudson, MA. Read how she went from mechanical engineering to more than 30 years in massage therapy."
 />
 
 <section class="wrap mt-10 md:mt-14" aria-labelledby="mariya">
   <div class="spread items-center">
     <div class="chapter">
-      <h1 id="mariya" class="display-1">Meet Mariya</h1>
+      <h1 id="mariya" class="display-1">Meet {site.practitioner.name}</h1>
       <p class="lead">
         A massage therapist for more than thirty years and a mechanical engineer for fifteen before
         that, Mariya sees clients in her home studio in Hudson, MA. Sessions are in English or

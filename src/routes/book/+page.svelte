@@ -9,13 +9,13 @@
 </script>
 
 <SEO
-  title="Book a session"
-  description="Book massage therapy or a Bemer session with Mariya Fishman in Hudson, MA. Pick a service and time on MassageBook, or call or text 978-493-6171. By appointment only."
+  title="Book Massage Therapy in Hudson, MA"
+  description="Call or text Mariya Fishman at {site.phone.display} to schedule massage therapy in Hudson, MA. See how to prepare for your first visit."
 />
 
 <PageIntro
   title="Book a session"
-  lead="Choose a time online or contact Mariya directly. All visits are by appointment in Hudson, MA."
+  lead="Call or text Mariya to find a time that works for you. All visits are by appointment in Hudson, MA."
 />
 
 <section class="wrap" aria-label="Booking options">

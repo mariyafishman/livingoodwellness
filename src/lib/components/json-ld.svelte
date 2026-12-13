@@ -12,6 +12,7 @@
     url: site.url,
     telephone: site.phone.e164,
     email: site.email,
+    logo: `${site.url}/logo.png`,
     image: `${site.url}/og.png`,
     priceRange: `${massage.sessions[0].price} - ${bemer.price}`,
     address: {
@@ -33,10 +34,7 @@
       '@type': 'Person',
       name: site.practitioner.name,
       jobTitle: site.practitioner.title,
-    },
-    potentialAction: {
-      '@type': 'ReserveAction',
-      target: site.bookingUrl,
+      url: `${site.url}/about`,
     },
   };
 
@@ -45,5 +43,5 @@
 </script>
 
 <svelte:head>
-  {@html `<script type="application/ld+json">${json}</script>`}
+  {@html `<script type="application/ld+json">${json}<\/script>`}
 </svelte:head>

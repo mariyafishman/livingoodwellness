@@ -7,9 +7,9 @@
     description?: string;
   }
 
-  let { title, description = site.description }: Props = $props();
+  let { title = 'Massage Therapy in Hudson, MA', description = site.description }: Props = $props();
 
-  const fullTitle = $derived(title ? `${title} - ${site.name}` : `${site.name} - ${site.tagline}`);
+  const fullTitle = $derived(`${title} | ${site.name}`);
   const canonical = $derived(new URL(page.url.pathname, site.url).href);
   const image = `${site.url}/og.png`;
 </script>
