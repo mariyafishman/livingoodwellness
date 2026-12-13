@@ -26,6 +26,6 @@
   <meta property="og:image" content={image} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{site.name}. {site.tagline}" />
+  <meta property="og:image:alt" content="{site.name}. Massage therapy in Hudson, MA." />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
