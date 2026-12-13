@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
-@import '@fontsource-variable/cormorant-garamond';
 @import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/lora';
 @import '@fontsource-variable/public-sans';
 
 /* Agent skill docs contain example classes that must not end up in the site's CSS. */
@@ -41,8 +41,8 @@
   --input: var(--border);
   --ring: var(--action);
 
-  --display-face: 'Cormorant Garamond Variable', Georgia, serif;
-  --display-weight: 580;
+  --display-face: 'Lora Variable', Georgia, serif;
+  --display-weight: 555;
   --button-radius: 999px;
   --measure: 67rem;
   --space: clamp(3.5rem, 7vw, 6.5rem);
@@ -162,20 +162,19 @@
   .price-sm {
     @apply font-display text-balance;
     font-weight: var(--display-weight);
-    line-height: 1.06;
-    letter-spacing: -0.032em;
+    line-height: 1.14;
+    letter-spacing: -0.012em;
   }
   .display-1 {
-    font-size: clamp(2.75rem, 6.25vw, 5.5rem);
-    line-height: 1.01;
+    font-size: clamp(2.375rem, 5.6vw, 4.85rem);
   }
   .display-2 {
-    font-size: clamp(2.125rem, 4vw, 3.375rem);
+    font-size: clamp(2rem, 3.65vw, 3.075rem);
   }
   .display-3 {
-    font-size: clamp(1.55rem, 2.4vw, 2rem);
-    line-height: 1.15;
-    letter-spacing: -0.022em;
+    font-size: clamp(1.45rem, 2.35vw, 1.85rem);
+    line-height: 1.21;
+    letter-spacing: normal;
   }
   .statement,
   .statement-sm {
@@ -187,6 +186,12 @@
   }
   .statement-sm {
     font-size: clamp(1.45rem, 2.15vw, 1.875rem);
+  }
+  .price,
+  .price-sm {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-weight: 580;
+    letter-spacing: normal;
   }
   .price {
     font-size: clamp(2.5rem, 4.25vw, 3.75rem);

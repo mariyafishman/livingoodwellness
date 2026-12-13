@@ -101,13 +101,18 @@
   .wordmark {
     font-family: var(--display-face);
     color: var(--primary);
-    font-size: clamp(1.375rem, 3vw, 1.75rem);
-    font-weight: 650;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
+    font-size: clamp(1.25rem, 2.7vw, 1.85rem);
+    font-weight: 620;
+    letter-spacing: -0.012em;
+    line-height: 1.14;
   }
   .wordmark span {
     margin-top: 0.2rem;
+  }
+  @media (width < 24rem) {
+    .wordmark {
+      font-size: 1.14rem;
+    }
   }
   @media (width >= 60rem) {
     header {
@@ -124,9 +129,6 @@
     }
     nav {
       display: contents;
-    }
-    .wordmark {
-      font-size: 2rem;
     }
     nav a {
       justify-self: center;
