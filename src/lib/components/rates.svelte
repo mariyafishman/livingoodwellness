@@ -11,7 +11,7 @@
         aria-label="Book a {duration} massage for {price}"
         class="group flex items-center gap-3 py-4 transition-colors hover:text-primary-hover"
       >
-        <span class="duration font-medium">{duration.replace('min', 'minutes')}</span>
+        <span class="duration font-medium tabular-nums">{duration.replace('min', 'minutes')}</span>
         <span class="price-sm">{price}</span>
         <span class="inline-flex items-center gap-2 font-semibold">
           <span class="book text-sm">Book</span>
@@ -38,6 +38,11 @@
   }
   .book {
     display: none;
+  }
+  @media (width < 24rem) {
+    .rates .price-sm {
+      font-size: 1.65rem;
+    }
   }
   @container (width >= 21rem) {
     .book {

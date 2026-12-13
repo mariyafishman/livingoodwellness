@@ -85,7 +85,12 @@
     color: var(--primary);
   }
   .home h1 {
-    font-size: clamp(3.55rem, 7.55vw, 6rem);
+    font-size: clamp(2.95rem, 6.8vw, 5.45rem);
+  }
+  @media (width < 24rem) {
+    .home h1 {
+      font-size: 2.5rem;
+    }
   }
   .sprig,
   .wing {
