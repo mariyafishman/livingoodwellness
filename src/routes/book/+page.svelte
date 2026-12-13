@@ -23,6 +23,7 @@
     <div class="chapter panel">
       <h2 class="display-3">Book online</h2>
       <p>Choose a session, a six-session package or a monthly membership on MassageBook.</p>
+      <p class="text-sm text-muted-foreground">Online booking is coming soon.</p>
       <div class="mt-auto pt-2">
         <Button href={site.bookingUrl} target="_blank" rel="noopener">
           Book on MassageBook
