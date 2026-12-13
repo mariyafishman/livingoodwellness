@@ -1,8 +1,5 @@
 node_modules
 
-# Private studio notes
-/docs/site-content.md
-
 # Output
 .output
 .vercel

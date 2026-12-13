@@ -1,8 +1,3 @@
-/**
- * Single source of truth for business facts used across the site.
- * Facts come from docs/site-content.md (private, not committed).
- */
-
 export const site = {
   name: 'Livingood Wellness Center',
   tagline: 'Find your balance.',
