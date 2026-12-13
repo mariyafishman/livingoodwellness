@@ -36,7 +36,6 @@
             {site.address.zip}
           </address>
           <a href={directionsUrl} target="_blank" rel="noopener" class={cardLink}>Get directions</a>
-          <a href={site.phone.tel} class={cardLink}>{site.phone.display}</a>
         </div>
         <div class="flex flex-col gap-3">
           <h3 class="row-title">Studio hours</h3>

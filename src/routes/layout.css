@@ -8,11 +8,11 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --paper: #fffaf6;
-  --print: #472337;
-  --action: #982755;
-  --wash: #fae7e7;
-  --tint: #e2d8ec;
+  --paper: oklch(0.98784 0.00754 61.46);
+  --print: oklch(0.31231 0.06172 346.81);
+  --action: oklch(0.46452 0.1528 0.46);
+  --wash: oklch(0.94315 0.02077 17.53);
+  --tint: oklch(0.89616 0.02903 308.1);
   --gold: oklch(0.753 0.141 83.8);
 
   --background: var(--paper);
@@ -22,18 +22,18 @@
   --popover: var(--paper);
   --popover-foreground: var(--print);
   --primary: var(--action);
-  --primary-hover: color-mix(in oklab, var(--action) 65%, var(--print));
+  --primary-hover: oklch(0.41124 0.12042 358.04);
   --primary-foreground: var(--paper);
   --secondary: var(--wash);
   --secondary-foreground: var(--print);
   --accent: var(--tint);
   --accent-foreground: var(--print);
   --muted: var(--wash);
-  --muted-foreground: color-mix(in oklab, var(--print) 80%, var(--paper));
+  --muted-foreground: oklch(0.44741 0.0498 348.48);
   --ink: var(--print);
   --ink-foreground: var(--paper);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: color-mix(in oklab, var(--print) 24%, transparent);
+  --border: color-mix(in oklch, var(--print) 24%, transparent);
   --input: var(--border);
   --ring: var(--action);
 
@@ -48,11 +48,13 @@
 }
 
 .dark {
-  --paper: #2e1c26;
-  --print: #fff1ec;
-  --action: #ffacc5;
-  --wash: #472d38;
-  --tint: #503451;
+  --paper: oklch(0.25362 0.03286 345.28);
+  --print: oklch(0.96778 0.01661 40.8);
+  --action: oklch(0.83137 0.10163 359.94);
+  --wash: oklch(0.33257 0.04179 352.6);
+  --tint: oklch(0.36954 0.0606 325.54);
+  --primary-hover: oklch(0.87911 0.07055 3.03);
+  --muted-foreground: oklch(0.82495 0.01785 23.13);
   --destructive: oklch(0.704 0.191 22.216);
 }
 

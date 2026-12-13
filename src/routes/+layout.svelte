@@ -15,8 +15,11 @@
 
 <JsonLd />
 
-<!-- Cream paper in light, deep plum page in dark: matches the browser chrome to each. -->
-<ModeWatcher defaultMode="light" themeColors={{ light: '#fffaf6', dark: '#2e1c26' }} />
+<!-- Match the browser theme to the paper in layout.css. -->
+<ModeWatcher
+  defaultMode="light"
+  themeColors={{ light: 'oklch(0.98784 0.00754 61.46)', dark: 'oklch(0.25362 0.03286 345.28)' }}
+/>
 
 <a
   href="#main"
