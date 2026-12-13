@@ -246,7 +246,7 @@
     align-items: start;
     justify-items: center;
   }
-  .booking-options + p {
+  .booking-note {
     max-width: 46rem;
     margin-inline: auto;
     text-align: center;

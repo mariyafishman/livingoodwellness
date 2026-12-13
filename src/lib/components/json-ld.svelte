@@ -36,7 +36,7 @@
     },
     potentialAction: {
       '@type': 'ReserveAction',
-      target: site.bookingUrl,
+      target: `${site.url}/book`,
     },
   };
 

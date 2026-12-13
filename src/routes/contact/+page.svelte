@@ -30,8 +30,8 @@
       <h2 class="display-3">Email</h2>
       <a href="mailto:{site.email}" class="text-link max-w-full sm:text-lg">{site.email}</a>
       <p class="mt-auto">
-        For questions that can wait a day. For appointments, you can
-        <a class="text-link" href="/book">book online</a>.
+        For questions that can wait a day. To <a class="text-link" href="/book">book a session</a>,
+        call or text Mariya.
       </p>
     </div>
   </div>
