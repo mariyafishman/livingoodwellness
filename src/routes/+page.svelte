@@ -8,10 +8,10 @@
   import { site, membership, packages, quote } from '#lib/config/site.ts';
 
   const welcome =
-    'For over 30 years, Mariya Fishman has helped people of all ages feel at home in their bodies. Visit her private massage studio in Hudson, MA.';
+    'Mariya Fishman offers one-on-one massage therapy in her private studio in Hudson, MA. She brings over 30 years of experience to each visit.';
 </script>
 
-<SEO description={site.description} />
+<SEO />
 
 <PageIntro home title={site.tagline} lead={welcome}>
   <div class="actions welcome-actions">

@@ -7,8 +7,8 @@
 </script>
 
 <SEO
-  title="Contact"
-  description="Call or text Mariya Fishman at 978-493-6171, or email. Livingood Wellness Center is a home studio at 157 Marlboro Street, Hudson, MA 01749. By appointment only."
+  title="Contact & Directions in Hudson, MA"
+  description="Find studio hours and directions to {site.address.street} in Hudson, MA. Call or text Mariya Fishman at {site.phone.display} before visiting. By appointment only."
 />
 
 <PageIntro

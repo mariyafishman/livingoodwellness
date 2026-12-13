@@ -9,7 +9,7 @@ export const site = {
   /** The line from the studio's business card. */
   mission: 'We are helping people to be in balance.',
   description:
-    'Massage therapy in Hudson, MA. Mariya Fishman, Licensed Massage Therapist, brings over 30 years of experience with seniors, athletes, children and everyone in between.',
+    'Mariya Fishman offers one-on-one massage therapy in Hudson, MA. Visit her private studio by appointment for a session in English or Russian.',
   /** Canonical site URL. Used for Open Graph and JSON-LD. */
   url: 'https://livingoodwellness.com',
   practitioner: {
@@ -129,7 +129,7 @@ export const lifewave = {
 export const howItWorks = [
   {
     title: 'Choose your time',
-    text: 'Pick a service and an appointment on the booking page.',
+    text: 'Call or text Mariya to choose a session length and find a time.',
   },
   {
     title: 'A little about you',

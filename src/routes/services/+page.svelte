@@ -9,9 +9,8 @@
 </script>
 
 <SEO
-  title="Services and rates"
-  description="Massage therapy from {massage.sessions[0]
-    .price}, six-session packages, an {membership.price} monthly membership, Bemer circulation sessions, and the LifeWave patches Mariya recommends. By appointment in Mariya Fishman's home studio in Hudson, MA."
+  title="Massage Therapy Rates & Techniques"
+  description="Compare massage therapy sessions from {massage.sessions[0].price} in Hudson, MA. Explore Swedish, deep tissue and sports techniques, packages and membership options."
 />
 
 <PageIntro
@@ -107,7 +106,7 @@
       <p>{lifewave.description}</p>
     </div>
     <div class="chapter">
-      <Button href={lifewave.url} target="_blank" rel="noopener" variant="outline">
+      <Button href={lifewave.url} target="_blank" rel="sponsored noopener" variant="outline">
         Order from LifeWave
         <ArrowUpRightIcon data-icon="inline-end" aria-hidden="true" />
       </Button>
