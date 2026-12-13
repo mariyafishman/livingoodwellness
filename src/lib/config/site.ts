@@ -32,7 +32,6 @@ export const site = {
     zip: '01749',
     note: 'Private home with a dedicated studio. By appointment only.',
   },
-  onlineBookingEnabled: false,
   bookingUrl:
     'https://www.massagebook.com/therapists/livingood-wellness-center/services?src=external',
 } as const;
@@ -130,9 +129,7 @@ export const lifewave = {
 export const howItWorks = [
   {
     title: 'Choose your time',
-    text: site.onlineBookingEnabled
-      ? 'Pick a service and an appointment on the booking page.'
-      : 'Call or text Mariya to choose a service and find a time that works for you.',
+    text: 'Pick a service and an appointment on the booking page.',
   },
   {
     title: 'A little about you',
@@ -148,5 +145,5 @@ export const goodToKnow = [
   'By appointment, in a quiet home studio in Hudson.',
   'Receipts provided for insurance reimbursement or HSA/FSA.',
   'New clients receive a short intake form from MassageBook after booking.',
-  'Pay online or in person with cash, Venmo, or card.',
+  'Pay in person (cash, Venmo, card) or online when booking.',
 ] as const;
