@@ -5,6 +5,10 @@
 @import '@fontsource-variable/fraunces/opsz-italic.css';
 @import '@fontsource-variable/public-sans';
 
+/* Agent skill docs contain example classes that must not end up in the site's CSS. */
+@source not '../../.agents';
+@source not '../../.claude';
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
