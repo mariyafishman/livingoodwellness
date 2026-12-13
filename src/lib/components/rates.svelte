@@ -1,31 +1,74 @@
 <script lang="ts">
   import { massage } from '#lib/config/site.ts';
-
-  /**
-   * The three massage rates in a row: a hairline across the top, hairlines
-   * between the columns, the length in small type, the price set large and a
-   * link to the book page. The link stretches over its whole column, so the
-   * rate itself is the thing to press.
-   */
+  import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 </script>
 
-<dl class="grid border-t sm:grid-cols-3">
-  {#each massage.sessions as { duration, price }, i (duration)}
-    {@const minutes = duration.replace(/\D/g, '')}
-    <div
-      class={[
-        'relative flex flex-col items-start gap-2 py-6 sm:pt-7 sm:pb-3',
-        i > 0 && 'border-t sm:border-t-0 sm:border-l sm:pl-8',
-        i < massage.sessions.length - 1 && 'sm:pr-8',
-      ]}
-    >
-      <dt class="text-muted-foreground">{minutes} minutes</dt>
-      <dd class="price">{price}</dd>
-      <dd class="mt-2 md:mt-3">
-        <a href="/book" class="text-link text-[0.9375rem] after:absolute after:inset-0">
-          Book your time<span class="sr-only">, {minutes} minutes</span>
-        </a>
-      </dd>
-    </div>
+<ul class="rates">
+  {#each massage.sessions as { duration, price } (duration)}
+    <li>
+      <a
+        href="/book"
+        aria-label="Book a {duration} massage for {price}"
+        class="group flex items-center gap-3 py-4 transition-colors hover:text-primary-hover"
+      >
+        <span class="duration font-medium">{duration.replace('min', 'minutes')}</span>
+        <span class="price-sm">{price}</span>
+        <span class="inline-flex items-center gap-2 font-semibold">
+          <span class="book text-sm">Book</span>
+          <ArrowRightIcon
+            aria-hidden="true"
+            class="size-5 text-primary transition-transform group-hover:translate-x-1"
+          />
+        </span>
+      </a>
+    </li>
   {/each}
-</dl>
+</ul>
+
+<style>
+  .rates {
+    display: grid;
+    container-type: inline-size;
+  }
+  li {
+    border-top: 1px solid var(--border);
+  }
+  .duration {
+    margin-right: auto;
+  }
+  .book {
+    display: none;
+  }
+  @container (width >= 21rem) {
+    .book {
+      display: inline;
+    }
+  }
+  @media (width >= 48rem) {
+    .rates {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .rates li {
+      border-top: 0;
+      padding-inline: 0.5rem;
+    }
+    .rates li + li {
+      border-left: 1px solid var(--border);
+    }
+    .rates a {
+      display: grid;
+      justify-items: center;
+      padding-block: 0.25rem;
+      gap: 0.375rem;
+    }
+    .rates .price-sm {
+      font-size: clamp(2.5rem, 4vw, 3.75rem);
+    }
+    .rates .book {
+      display: inline;
+    }
+    .duration {
+      margin-right: 0;
+    }
+  }
+</style>

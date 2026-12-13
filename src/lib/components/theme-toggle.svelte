@@ -16,6 +16,7 @@
 
 <ToggleGroup.Root
   type="single"
+  size="lg"
   spacing={1}
   aria-label="Colour theme"
   class="rounded-full border border-current/30 p-1"

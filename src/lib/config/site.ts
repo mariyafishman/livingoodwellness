@@ -15,8 +15,8 @@ export const site = {
   practitioner: {
     name: 'Mariya Fishman',
     title: 'Licensed Massage Therapist',
-    /** Placeholder until the license number is supplied. */
-    license: 'MA License #____',
+    /** Display the license only once the number is supplied. */
+    license: '',
   },
   phone: {
     display: '978-493-6171',
@@ -32,8 +32,13 @@ export const site = {
     zip: '01749',
     note: 'Private home with a dedicated studio. By appointment only.',
   },
-  bookingUrl: 'https://www.massagebook.com/therapists/livingood-wellness-center/services?src=external',
+  bookingUrl:
+    'https://www.massagebook.com/therapists/livingood-wellness-center/services?src=external',
 } as const;
+
+export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;
+export const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+export const quote = 'My husband asked if maybe it was time to retire. I said no. I love my work.';
 
 /** The doctor whose work inspired Mariya's recovery and the studio's name. */
 export const inspiration = {
@@ -97,7 +102,7 @@ export const packages = {
 export const membership = {
   price: '$80',
   period: 'month',
-  description: 'One 60-minute massage each month; extra sessions at the member rate.',
+  description: 'One 60-minute massage each month. Extra sessions are available at the member rate.',
 } as const;
 
 export const bemer = {

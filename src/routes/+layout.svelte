@@ -16,7 +16,7 @@
 <JsonLd />
 
 <!-- Cream paper in light, deep plum page in dark: matches the browser chrome to each. -->
-<ModeWatcher defaultMode="light" themeColors={{ light: '#fbf4ec', dark: '#2a1830' }} />
+<ModeWatcher defaultMode="light" themeColors={{ light: '#fffaf6', dark: '#2e1c26' }} />
 
 <a
   href="#main"
@@ -27,7 +27,6 @@
 
 <div class="flex min-h-svh flex-col">
   <Header />
-
   <main id="main" class="flex-1">
     {@render children()}
   </main>
