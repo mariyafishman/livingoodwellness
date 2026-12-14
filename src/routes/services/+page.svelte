@@ -10,7 +10,8 @@
 
 <SEO
   title="Massage Therapy Rates & Techniques"
-  description="Compare massage therapy sessions from {massage.sessions[0].price} in Hudson, MA. Explore Swedish, deep tissue and sports techniques, packages and membership options."
+  description="Compare massage therapy sessions from {massage.sessions[0]
+    .price} in Hudson, MA. Explore Swedish, deep tissue and sports techniques, packages and membership options."
 />
 
 <PageIntro
@@ -45,7 +46,7 @@
 <SessionRates />
 
 <section class="wrap section-gap" id="packages" aria-label="Packages and membership">
-  <div class="spread items-start booking-options">
+  <div class="spread booking-options items-start">
     <div class="chapter">
       <h2 class="display-2">Six-session packages</h2>
       <p class="text-muted-foreground">{packages.note}</p>

@@ -20,7 +20,7 @@
 {/snippet}
 
 <div class="intro" class:home>
-  <div class="wrap composition">
+  <div class="composition wrap">
     <div class="sprig left">{@render flowers()}</div>
     <div class="sprig right">{@render flowers()}</div>
     {#if home}

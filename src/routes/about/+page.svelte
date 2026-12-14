@@ -65,10 +65,10 @@
     <div class="flex max-w-[42rem] flex-col gap-5">
       <p>
         Livingood is a name before it is a motto. While I was recovering from my fall I found
-        <a href={inspiration.website} target="_blank" rel="noopener" class="text-link"
-          >{inspiration.name}</a
-        >, and his teaching on real food, movement and letting the body heal itself gave me the push
-        to get better and get back to work. When I opened the studio I named it after him, with
+        <a href={inspiration.website} target="_blank" rel="noopener" class="text-link">
+          {inspiration.name}
+        </a>, and his teaching on real food, movement and letting the body heal itself gave me the
+        push to get better and get back to work. When I opened the studio I named it after him, with
         gratitude.
       </p>
       <p>
@@ -80,8 +80,9 @@
       <ul class="flex flex-wrap gap-x-5 gap-y-3">
         {#each inspiration.socials as social (social.href)}
           <li>
-            <a href={social.href} target="_blank" rel="noopener" class="text-link">{social.label}</a
-            >
+            <a href={social.href} target="_blank" rel="noopener" class="text-link">
+              {social.label}
+            </a>
           </li>
         {/each}
       </ul>

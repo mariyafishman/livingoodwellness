@@ -34,8 +34,9 @@
     <ul class="divide-y border-y">
       {#each links as { label, href } (href)}
         <li>
-          <a {href} class="row-title block py-4 hover:text-primary-hover hover:underline">{label}</a
-          >
+          <a {href} class="row-title block py-4 hover:text-primary-hover hover:underline">
+            {label}
+          </a>
         </li>
       {/each}
     </ul>

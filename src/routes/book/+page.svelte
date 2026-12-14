@@ -10,7 +10,8 @@
 
 <SEO
   title="Book Massage Therapy in Hudson, MA"
-  description="Call or text Mariya Fishman at {site.phone.display} to schedule massage therapy in Hudson, MA. See how to prepare for your first visit."
+  description="Call or text Mariya Fishman at {site.phone
+    .display} to schedule massage therapy in Hudson, MA. See how to prepare for your first visit."
 />
 
 <PageIntro

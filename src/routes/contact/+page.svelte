@@ -8,7 +8,9 @@
 
 <SEO
   title="Contact & Directions in Hudson, MA"
-  description="Find studio hours and directions to {site.address.street} in Hudson, MA. Call or text Mariya Fishman at {site.phone.display} before visiting. By appointment only."
+  description="Find studio hours and directions to {site.address
+    .street} in Hudson, MA. Call or text Mariya Fishman at {site.phone
+    .display} before visiting. By appointment only."
 />
 
 <PageIntro

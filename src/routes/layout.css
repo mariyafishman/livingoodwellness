@@ -226,16 +226,16 @@
     gap: clamp(1.5rem, 3.8vw, 3.5rem);
   }
   .chapter {
-    @apply flex flex-col items-center text-center gap-4;
+    @apply flex flex-col items-center gap-4 text-center;
   }
   .chapter p {
     max-width: 36rem;
   }
   .panel {
-    @apply rounded-block block-pad bg-secondary text-secondary-foreground;
+    @apply rounded-block bg-secondary block-pad text-secondary-foreground;
   }
   .panel-alt {
-    @apply rounded-block block-pad bg-accent/60;
+    @apply rounded-block bg-accent/60 block-pad;
   }
 
   blockquote {
