@@ -58,7 +58,7 @@
       <p class="lead-sm">
         Mariya trained at the Muscular Therapy Institute in Cambridge. She sees seniors, athletes,
         children and parents in her home studio and volunteers on the Pan-Mass Challenge massage
-        team each year. Sessions are available in English or Russian.
+        team each year. Mariya speaks English and Russian.
       </p>
       <a class="text-link" href="/about">Read Mariya’s story</a>
     </div>
