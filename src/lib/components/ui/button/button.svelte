@@ -21,27 +21,27 @@
         ghost: 'hover:bg-current/10',
         link: 'h-auto rounded-xs px-0 border-b-2 border-primary pb-px hover:border-current',
         destructive:
-          'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:ring-destructive/40'
+          'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:ring-destructive/40',
       },
       size: {
         default: 'min-h-[3.25rem] gap-2 px-6 py-3 text-base',
         sm: 'min-h-11 gap-1.5 px-5 py-2 text-[0.9375rem]',
         lg: 'min-h-14 gap-2 px-7 py-3 text-base',
         icon: 'size-11',
-        'icon-sm': 'size-9'
-      }
+        'icon-sm': 'size-9',
+      },
     },
     compoundVariants: [
       {
         variant: 'link',
         size: ['default', 'sm', 'lg'],
-        class: 'min-h-0 rounded-xs px-0 pt-0 pb-px'
-      }
+        class: 'min-h-0 rounded-xs px-0 pt-0 pb-px',
+      },
     ],
     defaultVariants: {
       variant: 'default',
-      size: 'default'
-    }
+      size: 'default',
+    },
   });
 
   export type ButtonVariant = VariantProps<typeof buttonVariants>['variant'];

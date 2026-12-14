@@ -9,7 +9,7 @@
   const navLinks = [
     { title: 'Services & rates', href: '/services' },
     { title: 'About Mariya', href: '/about' },
-    { title: 'Contact', href: '/contact' }
+    { title: 'Contact', href: '/contact' },
   ];
 
   let mobileMenuOpen = $state(false);
@@ -61,7 +61,9 @@
                 'absolute left-0 block h-0.5 w-5 rounded-full bg-current transition-transform',
                 line === 'top' ? 'top-1.5' : 'top-3',
                 mobileMenuOpen &&
-                  (line === 'top' ? 'translate-y-[3px] rotate-45' : '-translate-y-[3px] -rotate-45')
+                  (line === 'top'
+                    ? 'translate-y-[3px] rotate-45'
+                    : '-translate-y-[3px] -rotate-45'),
               )}
             ></span>
           {/each}

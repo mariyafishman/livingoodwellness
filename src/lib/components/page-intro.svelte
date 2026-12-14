@@ -5,7 +5,7 @@
     title,
     lead,
     home = false,
-    children
+    children,
   }: { title: string; lead: string; home?: boolean; children?: Snippet } = $props();
 </script>
 
