@@ -22,21 +22,21 @@
       addressLocality: site.address.city,
       addressRegion: site.address.state,
       postalCode: site.address.zip,
-      addressCountry: 'US',
+      addressCountry: 'US'
     },
     areaServed: `${site.address.city}, ${site.address.state}`,
     openingHoursSpecification: openingHours.map(({ days, opens, closes }) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: days,
       opens,
-      closes,
+      closes
     })),
     founder: {
       '@type': 'Person',
       name: site.practitioner.name,
       jobTitle: site.practitioner.title,
-      url: `${site.url}/about`,
-    },
+      url: `${site.url}/about`
+    }
   };
 
   const website = {
@@ -44,7 +44,7 @@
     '@type': 'WebSite',
     name: site.name,
     url: `${site.url}/`,
-    publisher: { '@id': business['@id'] },
+    publisher: { '@id': business['@id'] }
   };
 
   function jsonLd(data: object) {

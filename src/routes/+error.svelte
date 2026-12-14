@@ -9,14 +9,14 @@
   const lead = $derived(
     notFound
       ? 'The address may have changed. You can find the studio’s services, hours and booking information below.'
-      : 'Please try again in a moment, or get in touch with Mariya directly.',
+      : 'Please try again in a moment, or get in touch with Mariya directly.'
   );
 
   const links = [
     { label: 'Services and rates', href: '/services' },
     { label: 'About Mariya', href: '/about' },
     { label: 'Book a session', href: '/book' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Contact', href: '/contact' }
   ];
 </script>
 
@@ -34,8 +34,9 @@
     <ul class="divide-y border-y">
       {#each links as { label, href } (href)}
         <li>
-          <a {href} class="row-title block py-4 hover:text-primary-hover hover:underline">{label}</a
-          >
+          <a {href} class="row-title block py-4 hover:text-primary-hover hover:underline">
+            {label}
+          </a>
         </li>
       {/each}
     </ul>
