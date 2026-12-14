@@ -2,10 +2,10 @@
   import { page } from '$app/state';
   import { site, openingHours, massage, bemer } from '#lib/config/site.ts';
 
-  /** schema.org LocalBusiness for the studio. Rendered once from the layout. */
+  /** schema.org LocalBusiness for the studio, as its closest subtype. Rendered once from the layout. */
   const business = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'HealthAndBeautyBusiness',
     '@id': `${site.url}/#business`,
     name: site.name,
     slogan: site.tagline,
