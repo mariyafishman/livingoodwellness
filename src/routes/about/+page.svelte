@@ -16,8 +16,7 @@
       <h1 id="mariya" class="display-1">Meet {site.practitioner.name}</h1>
       <p class="lead">
         A massage therapist for more than thirty years and a mechanical engineer for fifteen before
-        that, Mariya sees clients in her home studio in Hudson, MA. Sessions are in English or
-        Russian.
+        that, Mariya sees clients in her home studio in Hudson, MA. She speaks English and Russian.
       </p>
       <p class="statement-sm mt-3">“{site.mission}”</p>
     </div>

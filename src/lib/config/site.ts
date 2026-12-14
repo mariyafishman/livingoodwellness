@@ -4,7 +4,7 @@ export const site = {
   /** The line from the studio's business card. */
   mission: 'We are helping people to be in balance.',
   description:
-    'Mariya Fishman offers one-on-one massage therapy in Hudson, MA. Visit her private studio by appointment for a session in English or Russian.',
+    'Mariya Fishman offers one-on-one massage therapy in Hudson, MA. Visit her private studio by appointment. She speaks English and Russian.',
   /** Canonical site URL. Used for Open Graph and JSON-LD. */
   url: 'https://livingoodwellness.com',
   practitioner: {
